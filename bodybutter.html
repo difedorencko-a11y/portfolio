@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сайт для Body Butter Studio — кейс Дианы Федоренко</title>
+<meta name="description" content="Как создавался многостраничный сайт для массажной студии Body Butter: анализ, структура, дизайн и результат.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Шапка, кнопки и курсор — те же, что на главной (index.html) */
+:root{
+  --u: calc(100vw / 1440);
+  --ink:#2D2D2D;
+  --text:#414040;
+  --muted:rgba(45,45,45,.72);
+  --lemon:#FFEDBF;
+  --lemon-2:#FFE3A0;
+  --steel:#7099B8;
+  --steel-2:#5F89A9;
+  --nav:rgba(84,138,180,.42);
+  --sky-top:#76ADD9;
+  --sky-bot:#F8FAFE;
+  --ease-out:cubic-bezier(.33,1,.68,1);
+  --ease-pill:cubic-bezier(.22,.8,.3,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+}
+@media (max-width:1199px){ :root{ --u: calc(1200px / 1440); } }   /* ниже 1200 макет перестаёт сжиматься */
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html.lenis, html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:"Onest",system-ui,-apple-system,sans-serif;font-weight:500;color:var(--text);background:var(--sky-bot);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+
+.site-head{--head-top:calc(25*var(--u));position:fixed;top:0;left:0;right:0;height:0;z-index:50}
+.site-head > *{position:fixed}
+/* ---------- шапка ---------- */
+.logo{
+  left:calc(25*var(--u));top:var(--head-top);height:calc(38*var(--u));padding:0 calc(12*var(--u));
+  border-radius:calc(12*var(--u));background:var(--nav);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(1*var(--u));
+}
+.logo b{font-weight:500;font-size:calc(11*var(--u));line-height:1;letter-spacing:-.01em}
+.logo small{font-size:calc(8*var(--u));line-height:1;display:flex;align-items:center;gap:calc(3*var(--u));opacity:.95}
+.logo small::before{content:"";width:calc(5*var(--u));height:calc(5*var(--u));border-radius:50%;background:#fff;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+.nav{
+  left:50%;transform:translateX(-50%);top:var(--head-top);height:calc(37*var(--u));
+  display:flex;align-items:center;padding:calc(2*var(--u));border-radius:calc(12*var(--u));
+  background:var(--nav);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+}
+.nav-links{position:relative;display:flex;height:100%}
+.nav-links a{
+  position:relative;z-index:1;display:flex;align-items:center;gap:calc(4*var(--u));height:100%;
+  font-size:calc(10*var(--u));color:#fff;transition:color .35s var(--ease-out);white-space:nowrap;
+}
+.nav-links a{justify-content:center}
+.nav-links a{padding:0 calc(13*var(--u))}
+.nav-links a.is-on{color:var(--ink)}
+.nav-links svg{width:calc(9*var(--u));height:calc(9*var(--u))}
+/* белая «капля» ездит под курсором — как плашки в меню lilpets */
+.nav-blob{
+  position:absolute;z-index:0;top:0;bottom:0;left:0;width:calc(58*var(--u));border-radius:calc(12*var(--u));background:#fff;
+  transition:transform .55s var(--ease-spring),width .55s var(--ease-spring);
+}
+.nav-soc{display:flex;gap:calc(5*var(--u));margin-left:calc(6*var(--u))}
+.nav-soc a{
+  width:calc(28*var(--u));height:calc(28*var(--u));border-radius:calc(12*var(--u));background:#fff;display:grid;place-items:center;
+  transition:transform .4s var(--ease-spring),background-color .2s;
+}
+.nav-soc a:hover{transform:translateY(calc(-2*var(--u))) scale(1.06)}
+.nav-soc svg{width:calc(13*var(--u));height:calc(13*var(--u));color:#3B3B3B}
+
+
+/* кнопка «Меню» и выпадающее меню — только телефон и планшет */
+.menu-btn,.m-menu{display:none}
+
+/* кнопка-таблетка: текст + круглая стрелка внутри (lp-btn-split) */
+.btn{
+  display:flex;align-items:center;justify-content:center;border-radius:calc(12*var(--u));
+  font-size:calc(13*var(--u));line-height:1;white-space:nowrap;cursor:pointer;
+  transition:background-color .2s,transform .2s,box-shadow .3s;
+}
+.btn:active{transform:scale(.97)}
+.btn-lemon{background:var(--lemon);color:var(--ink)}
+.btn-lemon:hover{background:var(--lemon-2);box-shadow:0 calc(10*var(--u)) calc(30*var(--u)) rgba(120,150,180,.25)}
+.btn-steel{background:#9DC1EB;color:#fff}   /* как плашки «от 35 рабочих дней» в остальных блоках */
+.btn-steel:hover{background:#8BB3E2;box-shadow:0 calc(10*var(--u)) calc(30*var(--u)) rgba(60,100,140,.25)}
+.btn-split{justify-content:space-between;padding:0 calc(3*var(--u)) 0 calc(34*var(--u))}
+.btn-arr{
+  width:calc(29*var(--u));height:calc(29*var(--u));border-radius:50%;background:#fff;display:grid;place-items:center;
+}
+.btn-arr svg{width:calc(10*var(--u));height:calc(10*var(--u));transition:transform .35s var(--ease-spring)}
+.btn:hover .btn-arr svg{transform:translateX(calc(2*var(--u)))}
+
+.cta-top{right:calc(25*var(--u));top:var(--head-top);width:calc(211*var(--u));height:calc(36*var(--u));border-radius:calc(12*var(--u))}
+
+/* шапка опускается сверху */
+.drop{opacity:0}
+.go .drop{animation:drop-in .9s var(--ease-out) both}
+@keyframes drop-in{from{opacity:0;translate:0 calc(-14*var(--u));filter:blur(6px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+
+
+
+/* =========================================================
+   Страница кейса. Палитра взята из самого проекта
+   ========================================================= */
+:root{--cream:#FFFCF9;--sand:#E9E1C9;--terra:#A04D39;--nav:rgba(122,58,42,.72)}
+body{background:var(--cream);overflow-x:clip}
+.wrap{padding:0 calc(25*var(--u))}
+.shot{border-radius:calc(12*var(--u));overflow:hidden;box-shadow:0 calc(20*var(--u)) calc(50*var(--u)) rgba(90,50,30,.16)}
+.shot img,.photo img{width:100%;height:100%;object-fit:cover}
+
+/* первый экран: фото и макет пополам */
+.c-hero{display:grid;grid-template-columns:1fr 1fr;height:max(100vh,calc(760*var(--u)))}
+.c-hero > *{min-height:0;min-width:0}
+.c-hero .photo img{object-position:50% 40%}
+.c-hero-side{background:var(--sand);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(26*var(--u));
+  padding:calc(88*var(--u)) calc(25*var(--u)) calc(40*var(--u));text-align:center}
+.c-hero-side .shot{height:min(58vh,calc(520*var(--u)));aspect-ratio:1400/1971}
+.c-hero h1{font-size:calc(44*var(--u));line-height:1.05;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.c-hero p{margin-top:calc(10*var(--u));font-size:calc(17*var(--u));line-height:1.4;color:var(--muted)}
+
+/* запрос клиента */
+.lead{max-width:calc(700*var(--u));margin:0 auto;text-align:center;font-size:calc(20*var(--u));line-height:1.45;color:var(--text)}
+.lead h2{font-size:calc(32*var(--u));line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.02em;margin-bottom:calc(22*var(--u))}
+.lead p + p{margin-top:calc(14*var(--u))}
+.brief{padding:calc(150*var(--u)) calc(25*var(--u))}
+
+/* этап: заголовок с линией и строки «картинка + текст» */
+.stage{padding-bottom:calc(150*var(--u))}
+.stage-head{margin:0 calc(25*var(--u)) calc(14*var(--u));padding-bottom:calc(16*var(--u));border-bottom:1px solid rgba(160,77,57,.4);
+  font-size:calc(32*var(--u));line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.stage-head span{color:var(--terra)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:calc(40*var(--u));padding:0 calc(25*var(--u))}
+.row + .row{margin-top:calc(10*var(--u))}
+.pic{border-radius:calc(32*var(--u));overflow:hidden;aspect-ratio:1/.82}
+.pic.panel{display:grid;place-items:center;background:var(--sand)}
+.pic.terra{background:var(--terra)}
+.pic.panel .shot{width:76%}
+.pic.photo img{height:100%}
+.pic.tall{aspect-ratio:1/1.12}
+.pic.tall .shot{width:64%}
+.txt{padding:calc(8*var(--u)) 0;max-width:calc(560*var(--u));font-size:calc(20*var(--u));line-height:1.42;font-weight:400}
+.txt h3{font-size:calc(24*var(--u));line-height:1.2;font-weight:600;color:var(--ink);letter-spacing:-.015em;margin-bottom:calc(18*var(--u))}
+.txt p + p,.txt p + ul{margin-top:calc(14*var(--u))}
+.txt ul{list-style:none}
+.txt li{position:relative;padding-left:calc(22*var(--u))}
+.txt li + li{margin-top:calc(12*var(--u))}
+.txt li::before{content:"";position:absolute;left:0;top:calc(11*var(--u));width:calc(7*var(--u));height:calc(7*var(--u));border-radius:50%;background:var(--terra)}
+.col{display:flex;flex-direction:column;justify-content:space-between;gap:calc(40*var(--u))}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(8*var(--u))}
+.strip img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:calc(16*var(--u))}
+
+/* структура: четыре страницы сайта рядом */
+.map{margin:calc(56*var(--u)) auto 0;width:calc(1130*var(--u));max-width:100%;padding:calc(44*var(--u));border-radius:calc(32*var(--u));background:var(--sand);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:calc(18*var(--u));align-items:start}
+.map figcaption{margin-bottom:calc(12*var(--u));font-size:calc(17*var(--u));line-height:1.2;color:var(--ink)}
+.map img{width:100%;height:auto;border-radius:calc(8*var(--u))}
+
+/* дизайн: фото закреплено, справа едут карточки */
+.design{align-items:start}
+.design .photo{position:sticky;top:calc(25*var(--u));height:calc(100vh - 50*var(--u));border-radius:calc(32*var(--u));overflow:hidden}
+.cards{display:flex;flex-direction:column;align-items:center;gap:calc(90*var(--u))}
+.cards .lead{padding:calc(8*var(--u)) 0}
+.card{width:calc(440*var(--u));max-width:100%;text-align:center}
+.card .pic{aspect-ratio:1/1.08;border-radius:calc(24*var(--u))}
+.card figcaption{margin:calc(20*var(--u)) auto 0;max-width:calc(380*var(--u));font-size:calc(19*var(--u));line-height:1.35;font-weight:400}
+
+/* результат: фото на всю ширину, текст поверх */
+.final{position:relative;margin:0 calc(25*var(--u));border-radius:calc(32*var(--u));overflow:hidden;min-height:calc(690*var(--u));display:flex;align-items:flex-start;background:#3A2417}
+.final img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
+.final::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(35,18,10,.86) 0%,rgba(35,18,10,.6) 38%,rgba(35,18,10,0) 68%)}
+.final div{position:relative;z-index:1;max-width:calc(500*var(--u));padding:calc(48*var(--u));color:#fff;font-size:calc(20*var(--u));line-height:1.42;font-weight:400}
+.final p + p{margin-top:calc(16*var(--u))}
+
+/* другие проекты */
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(10*var(--u));padding:0 calc(25*var(--u))}
+.more a > span{display:block;aspect-ratio:1/1;border-radius:calc(32*var(--u));overflow:hidden;background:#EEF2F6}
+.more img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease-out)}
+.more a:hover img{transform:scale(1.04)}
+.more p{margin-top:calc(16*var(--u));padding:0 calc(4*var(--u));font-size:calc(16*var(--u));line-height:1.3;font-weight:400;color:var(--ink)}
+
+/* призыв и низ страницы: небо, как на главной */
+.end{padding:calc(130*var(--u)) calc(25*var(--u)) calc(25*var(--u));text-align:center;color:var(--ink);
+  background:linear-gradient(180deg,var(--cream) 0%,#D8E7F5 30%,#96C0E2 75%,var(--sky-top) 100%)}
+.end h2{font-size:calc(44*var(--u));line-height:1.05;font-weight:600;letter-spacing:-.02em}
+.end > p{margin:calc(18*var(--u)) auto calc(30*var(--u));font-size:calc(17*var(--u));line-height:1.45;color:var(--muted)}
+.end .btns{display:flex;justify-content:center;gap:calc(10*var(--u))}
+.end .btn{width:calc(200*var(--u));height:calc(40*var(--u))}
+.end .btn-split{padding-right:calc(4*var(--u))}
+.end-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:calc(130*var(--u));font-size:calc(13*var(--u));color:var(--ink)}
+a:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+
+/* появление блоков при прокрутке */
+.js .rise{opacity:0;translate:0 24px;transition:opacity .8s var(--ease-out),translate .8s var(--ease-pill)}
+.js .rise.in{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.js .rise{opacity:1;translate:none;transition:none}.logo small::before{animation:none}}
+
+@media (max-width:899px){
+  :root{--u:1px}
+  .logo{position:fixed;left:16px!important;top:16px!important;z-index:5;height:44px;padding:0 16px}
+  .logo b{font-size:13px}.logo small{font-size:10px}
+  .cta-top{display:none!important}
+  .menu-btn{display:flex;position:fixed;right:16px;top:16px;z-index:6;height:44px;padding:0 18px 0 16px;gap:9px;align-items:center;
+    border:0;border-radius:12px;background:var(--lemon);color:var(--ink);font:500 15px/1 inherit;font-family:inherit;cursor:pointer;
+    -webkit-tap-highlight-color:transparent}
+  .menu-btn svg{width:12px;height:12px;transition:transform .45s var(--ease-spring)}
+  .menu-btn[aria-expanded="true"] svg{transform:rotate(45deg)}
+  .m-menu{display:block;position:fixed;left:16px;right:16px;top:70px;z-index:6;max-width:420px;margin-left:auto;padding:8px;border-radius:16px;
+    background:rgba(84,138,180,.82);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 20px 60px rgba(45,70,100,.25);
+    opacity:0;visibility:hidden;transform:translateY(-10px) scale(.98);transform-origin:100% 0;
+    transition:opacity .3s var(--ease-out),transform .45s var(--ease-spring),visibility 0s .45s}
+  .m-menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .3s var(--ease-out),transform .45s var(--ease-spring)}
+  .m-links{display:flex;flex-direction:column}
+  .m-links a{display:flex;align-items:center;height:50px;padding:0 14px;border-radius:12px;color:#fff;font-size:18px;font-weight:500;letter-spacing:-.01em}
+  .m-links a:active{background:rgba(255,255,255,.16)}
+  .m-foot{display:flex;align-items:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.25)}
+  .m-soc{display:flex;gap:6px}
+  .m-soc a{width:42px;height:42px;border-radius:12px;background:#fff;display:grid;place-items:center}
+  .m-soc svg{width:18px;height:18px;color:#3B3B3B}
+  .m-cta{flex:1;height:42px;font-size:14px;padding:0 4px 0 16px;border-radius:12px}
+  .m-cta .btn-arr{width:34px;height:34px}
+  .nav{display:none}
+
+  .m-menu{background:rgba(122,58,42,.92)}
+  .c-hero{grid-template-columns:1fr;height:auto}
+  .c-hero .photo{height:52svh}
+  .c-hero-side{padding:44px 16px 52px;gap:28px}
+  .c-hero-side .shot{height:auto;width:min(72vw,320px)}
+  .c-hero h1{font-size:clamp(32px,9vw,44px)}
+  .brief{padding:80px 16px}
+  .lead{font-size:18px}
+  .stage{padding-bottom:88px}
+  .stage-head{margin:0 16px 16px;font-size:26px}
+  .row{grid-template-columns:1fr;gap:22px;padding:0 16px}
+  .row + .row{margin-top:44px}
+  .pic,.design .photo,.final,.map,.more a > span{border-radius:24px}
+  .txt{font-size:17px;padding:0;max-width:none}
+  .txt h3{font-size:21px;margin-bottom:14px}
+  .txt li::before{top:9px}
+  .strip img{border-radius:12px}
+  .map{grid-template-columns:1fr 1fr;padding:20px;gap:20px 12px;margin-top:36px}
+  .map figcaption{font-size:15px}
+  .map figure:first-child{grid-row:1/span 3}   /* длинная главная слева, остальные страницы столбиком справа */
+  .design .photo{position:relative;top:0;height:auto;aspect-ratio:1/1.1}
+  .cards{gap:52px}
+  .card{width:min(100%,440px)}
+  .card figcaption{font-size:17px}
+  .final{margin:0 16px;min-height:560px}
+  .final::after{background:linear-gradient(180deg,rgba(35,18,10,.86) 0%,rgba(35,18,10,.6) 60%,rgba(35,18,10,.1) 100%)}
+  .final div{padding:28px 24px;font-size:17px}
+  .more{padding:0 16px;gap:32px 10px}
+  .end{padding:88px 16px 18px}
+  .end h2{font-size:clamp(30px,8.4vw,44px)}
+  .end .btn{width:min(200px,100%);height:44px}
+  .end-bar{margin-top:88px}
+}
+@media (max-width:599px){.more{grid-template-columns:1fr}}
+
+/* ---------------- Курсор: точка + мягкий ореол ----------------
+   Положение задаётся свойством translate (не transform), иначе scale при наведении
+   масштабирует и смещение — ореол «улетает» от точки.
+   Только для мыши (pointer:fine). Точка идёт за мышью сразу, ореол — с плавной задержкой.
+   Над ссылками/кнопками ореол растёт, при клике сжимается. */
+@media (hover:hover) and (pointer:fine){
+  html.has-cursor, html.has-cursor *{cursor:none!important}
+  .cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;border-radius:50%;opacity:0;transition:opacity .25s}
+  html.cur-on .cur-dot, html.cur-on .cur-ring{opacity:1}
+  .cur-dot{width:12px;height:12px;margin:-6px 0 0 -6px;background:#9DC1EB;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
+  .cur-ring{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(157,193,235,.32);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);
+    transition:opacity .25s, scale .35s var(--ease-spring), background-color .25s}
+  html.cur-hover .cur-ring{scale:1.45;background:rgba(157,193,235,.24)}
+  html.cur-down .cur-ring{scale:.75;background:rgba(157,193,235,.42)}
+}
+
+</style>
+</head>
+<body>
+
+<div class="site-head">
+    <a class="logo drop" href="index.html" aria-label="Диана Федоренко, веб-дизайнер">
+      <b>Диана Федоренко</b>
+      <small>Веб-дизайнер</small>
+    </a>
+
+    <nav class="nav drop" aria-label="Разделы сайта">
+      <div class="nav-links" id="navLinks">
+        <span class="nav-blob" id="navBlob" aria-hidden="true"></span>
+        <a href="index.html#services">
+          <svg viewBox="0 0 10 10" aria-hidden="true"><g fill="currentColor"><rect width="4.2" height="4.2" rx="1.4"/><rect x="5.8" width="4.2" height="4.2" rx="1.4"/><rect y="5.8" width="4.2" height="4.2" rx="1.4"/><rect x="5.8" y="5.8" width="4.2" height="4.2" rx="1.4"/></g></svg>
+          Услуги и цены
+        </a>
+        <a href="index.html#cases" class="is-on">Кейсы</a>
+        <a href="index.html#steps">Этапы работы</a>
+        <a href="index.html#about">Обо&nbsp;мне</a>
+        <a href="index.html#faq">Вопросы</a>
+      </div>
+      <div class="nav-soc">
+        <a href="#" aria-label="MAX"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M2.6 21.6C2.2 19.5 1.4 17 1.4 12.3 1.4 5.6 6.4 1 12.4 1c6.2 0 10.9 4.7 10.9 10.8 0 6.2-4.9 10.8-11 10.8-2.2 0-3.7-.6-5.1-1.5-1 .9-4.1 2.3-4.6.5zM7.4 17.4c-.4-.8-.8-2.8-.8-5 0-4 2.6-6.5 5.8-6.5s5.7 2.5 5.7 5.7-2.5 5.7-5.7 5.7c-1.2 0-2.4-.3-3.3-.9-.7.6-1.4 1.2-1.7 1z"/></svg></a>
+        <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 3.6 2.9 10.8c-1 .4-1 1.5 0 1.8l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.8 3.5c.6.4 1.4.1 1.6-.6l3.2-15.2c.2-1.2-.8-2.1-1.7-1.8zM9.8 14.2l8.4-7.4-6.6 8.4-.4 3z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+    </nav>
+
+    <a class="btn btn-lemon btn-split cta-top drop" href="index.html#contacts">
+      Обсудить проект
+      <span class="btn-arr"><svg viewBox="0 0 10 10" fill="none" stroke="#2D2D2D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 2 7 5l-3.2 3"/></svg></span>
+    </a>
+    <button class="menu-btn drop" id="menuBtn" type="button" aria-expanded="false" aria-controls="mMenu">
+      <svg viewBox="0 0 10 10" aria-hidden="true"><g fill="currentColor"><rect width="4.2" height="4.2" rx="1.4"/><rect x="5.8" width="4.2" height="4.2" rx="1.4"/><rect y="5.8" width="4.2" height="4.2" rx="1.4"/><rect x="5.8" y="5.8" width="4.2" height="4.2" rx="1.4"/></g></svg><span id="menuLabel">Меню</span>
+    </button>
+    <div class="m-menu" id="mMenu">
+      <nav class="m-links" aria-label="Разделы сайта">
+        <a href="index.html#services">Услуги и цены</a>
+        <a href="index.html#cases">Кейсы</a>
+        <a href="index.html#steps">Этапы работы</a>
+        <a href="index.html#about">Обо&nbsp;мне</a>
+        <a href="index.html#faq">Вопросы</a>
+      </nav>
+      <div class="m-foot">
+        <div class="m-soc">
+        <a href="#" aria-label="MAX"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M2.6 21.6C2.2 19.5 1.4 17 1.4 12.3 1.4 5.6 6.4 1 12.4 1c6.2 0 10.9 4.7 10.9 10.8 0 6.2-4.9 10.8-11 10.8-2.2 0-3.7-.6-5.1-1.5-1 .9-4.1 2.3-4.6.5zM7.4 17.4c-.4-.8-.8-2.8-.8-5 0-4 2.6-6.5 5.8-6.5s5.7 2.5 5.7 5.7-2.5 5.7-5.7 5.7c-1.2 0-2.4-.3-3.3-.9-.7.6-1.4 1.2-1.7 1z"/></svg></a>
+        <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 3.6 2.9 10.8c-1 .4-1 1.5 0 1.8l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.8 3.5c.6.4 1.4.1 1.6-.6l3.2-15.2c.2-1.2-.8-2.1-1.7-1.8zM9.8 14.2l8.4-7.4-6.6 8.4-.4 3z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+        <a class="btn btn-lemon btn-split m-cta" href="index.html#contacts">Обсудить проект<span class="btn-arr"><svg viewBox="0 0 10 10" fill="none" stroke="#2D2D2D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 2 7 5l-3.2 3"/></svg></span></a>
+      </div>
+    </div>
+</div>
+
+
+<main>
+<header class="c-hero" id="top">
+  <div class="photo"><img src="img/bodybutter/hands.jpg" alt="Крем на коже плеча, мягкий тёплый свет" width="1300" height="2207"></div>
+  <div class="c-hero-side">
+    <div class="shot"><img src="img/bodybutter/home-top.jpg" alt="Главная страница сайта Body Butter Studio" width="1400" height="1974"></div>
+    <div>
+      <h1>Body Butter Studio</h1>
+      <p>Многостраничный сайт для&nbsp;массажной студии</p>
+    </div>
+  </div>
+</header>
+
+<section class="brief">
+  <div class="lead rise">
+    <h2>Запрос клиента</h2>
+    <p>Создать сайт для&nbsp;массажной студии, который передаёт её&nbsp;атмосферу: тёплый свет, тишину и&nbsp;заботу о&nbsp;теле.</p>
+    <p>В&nbsp;студии есть массаж, косметология, СПА-процедуры, абонементы, сертификаты и&nbsp;профессиональная косметика. Всё это нужно было собрать так, чтобы гость не&nbsp;запутался.</p>
+  </div>
+</section>
+
+<section class="stage">
+  <h2 class="stage-head"><span>Этап&nbsp;1.</span> Анализ ниши и&nbsp;аудитории</h2>
+  <div class="row">
+    <div class="pic panel rise"><div class="shot"><img src="img/bodybutter/space.jpg" alt="Блок «О проекте» с фотографиями студии" width="1400" height="994" loading="lazy"></div></div>
+    <div class="txt rise">
+      <h3>Я&nbsp;начала с&nbsp;анализа</h3>
+      <ul>
+        <li>Изучила сайты массажных и&nbsp;СПА-студий</li>
+        <li>Посмотрела, как на&nbsp;них показывают услуги, цены и&nbsp;специалистов</li>
+        <li>Разобрала, что волнует человека перед первой записью</li>
+      </ul>
+    </div>
+  </div>
+  <div class="row">
+    <div class="pic photo rise"><img src="img/bodybutter/lounge.jpg" alt="Зона ожидания с фактурной стеной и вывеской студии" width="860" height="880" loading="lazy" style="object-position:50% 70%"></div>
+    <div class="txt rise">
+      <h3>Что важно гостю перед записью</h3>
+      <ul>
+        <li>Увидеть место, где он&nbsp;проведёт час или полтора</li>
+        <li>Понять, какая процедура ему подойдёт</li>
+        <li>Заранее знать цену и&nbsp;длительность</li>
+        <li>Познакомиться со&nbsp;специалистом, которому доверит своё тело</li>
+      </ul>
+    </div>
+  </div>
+  <div class="row">
+    <div class="pic panel terra rise"><div class="shot"><img src="img/bodybutter/services.jpg" alt="Блок «Услуги» на главной странице" width="1400" height="1002" loading="lazy"></div></div>
+    <div class="txt rise">
+      <h3>Что я&nbsp;учла на&nbsp;сайте</h3>
+      <ul>
+        <li>Фотографии студии идут сразу после первого экрана</li>
+        <li>Цена и&nbsp;длительность указаны на&nbsp;карточке каждой услуги</li>
+        <li>У&nbsp;каждого специалиста есть фото и&nbsp;опыт работы</li>
+        <li>Отзывы гостей дополнены переходом на&nbsp;Яндекс</li>
+        <li>Кнопка «Онлайн-запись» есть в&nbsp;шапке каждой страницы</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="stage">
+  <h2 class="stage-head"><span>Этап&nbsp;2.</span> Глубокое понимание гостя</h2>
+  <div class="row">
+    <div class="pic panel tall rise"><div class="shot"><img src="img/bodybutter/catalog.jpg" alt="Страница услуг с фильтром по видам процедур и поиском" width="1400" height="1999" loading="lazy"></div></div>
+    <div class="col">
+      <div class="txt rise">
+        <p>Гость знает, что устал и&nbsp;хочет отдохнуть. Но&nbsp;он&nbsp;не&nbsp;обязан разбираться в&nbsp;видах массажа.</p>
+        <p>Поэтому сайт помогает ему выбрать:</p>
+        <ul>
+          <li>В&nbsp;каталоге есть фильтр по&nbsp;видам процедур и&nbsp;поиск</li>
+          <li>Блок «Затрудняетесь с&nbsp;выбором услуги?» ведёт к&nbsp;живому человеку: по&nbsp;телефону, в&nbsp;Telegram или&nbsp;MAX</li>
+          <li>Ответы на&nbsp;популярные вопросы рассказывают о&nbsp;парковке, противопоказаниях и&nbsp;переносе записи</li>
+          <li>Тем, кто ищет подарок, предложен сертификат на&nbsp;любую сумму</li>
+        </ul>
+      </div>
+      <div class="strip rise">
+        <img src="img/bodybutter/room-1.jpg" alt="Зона ожидания студии" width="600" height="614" loading="lazy">
+        <img src="img/bodybutter/room-2.jpg" alt="Массажный кабинет" width="600" height="614" loading="lazy">
+        <img src="img/bodybutter/room-3.jpg" alt="Кабинет косметолога" width="600" height="614" loading="lazy">
+        <img src="img/bodybutter/room-4.jpg" alt="Холл студии" width="600" height="614" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stage">
+  <h2 class="stage-head"><span>Этап&nbsp;3.</span> Структура сайта</h2>
+  <div class="wrap">
+    <div class="lead rise" style="padding-top:calc(50*var(--u))">
+      <p>Главная страница знакомит со&nbsp;студией и&nbsp;постепенно ведёт к&nbsp;записи: пространство, услуги, абонементы, специалисты, отзывы, вопросы.</p>
+      <p>Каталог услуг, косметику и&nbsp;акции я&nbsp;вынесла на&nbsp;отдельные страницы, чтобы нужное находилось быстро.</p>
+    </div>
+    <div class="map rise">
+      <figure><figcaption>Главная</figcaption><img src="img/bodybutter/page-home.jpg" alt="Макет главной страницы целиком" width="640" height="4438" loading="lazy"></figure>
+      <figure><figcaption>Услуги</figcaption><img src="img/bodybutter/page-services.jpg" alt="Макет страницы услуг" width="640" height="1391" loading="lazy"></figure>
+      <figure><figcaption>Косметика</figcaption><img src="img/bodybutter/page-cosmetics.jpg" alt="Макет страницы косметики" width="640" height="1668" loading="lazy"></figure>
+      <figure><figcaption>Акции</figcaption><img src="img/bodybutter/page-promo.jpg" alt="Макет страницы акций" width="640" height="981" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="stage">
+  <h2 class="stage-head"><span>Этап&nbsp;4.</span> Дизайн: тепло, которое чувствуется</h2>
+  <div class="row design">
+    <div class="photo"><img src="img/bodybutter/interior-2.jpg" alt="Интерьер массажного кабинета" width="1200" height="1600" loading="lazy"></div>
+    <div class="cards">
+      <p class="lead rise">Цель: чтобы человек начал расслабляться ещё на&nbsp;сайте, до&nbsp;визита в&nbsp;студию.</p>
+      <figure class="card rise">
+        <div class="pic panel"><div class="shot" style="width:62%"><img src="img/bodybutter/home-top.jpg" alt="Первый экран и блок о студии" width="1400" height="1974" loading="lazy"></div></div>
+        <figcaption>Терракотовый, песочный и&nbsp;сливочный&nbsp;— цвета кожи, масла и&nbsp;тёплого света</figcaption>
+      </figure>
+      <figure class="card rise">
+        <div class="pic panel terra"><div class="shot" style="width:84%"><img src="img/bodybutter/cosmetics-home.jpg" alt="Блок о косметике на главной странице" width="1400" height="941" loading="lazy"></div></div>
+        <figcaption>Крупные планы кожи и&nbsp;мягкие тени&nbsp;— почти физическое ощущение прикосновения</figcaption>
+      </figure>
+      <figure class="card rise">
+        <div class="pic panel terra"><div class="shot" style="width:50%"><img src="img/bodybutter/brands.jpg" alt="Страница косметики" width="1400" height="2507" loading="lazy"></div></div>
+        <figcaption>Много воздуха и&nbsp;спокойный ритм&nbsp;— глазам легко, ничего не&nbsp;отвлекает</figcaption>
+      </figure>
+      <figure class="card rise">
+        <div class="pic panel"><div class="shot" style="width:84%"><img src="img/bodybutter/faq.jpg" alt="Блок с популярными вопросами" width="1400" height="876" loading="lazy"></div></div>
+        <figcaption>Изящный шрифт в&nbsp;заголовках и&nbsp;скруглённые углы&nbsp;— мягкость в&nbsp;каждой детали</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="stage">
+  <h2 class="stage-head"><span>Этап&nbsp;5.</span> Результат</h2>
+  <div class="final rise">
+    <img src="img/bodybutter/interior-1.jpg" alt="Массажный кабинет с мягким светом" width="1400" height="1400" loading="lazy">
+    <div>
+      <p>Получился сайт из&nbsp;четырёх страниц в&nbsp;одном стиле: главная, услуги, косметика и&nbsp;акции.</p>
+      <p>Он&nbsp;показывает атмосферу студии, помогает выбрать процедуру и&nbsp;подводит к&nbsp;онлайн-записи.</p>
+      <p>Это пример того, как анализ, понятная структура и&nbsp;спокойный дизайн работают вместе.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stage">
+  <h2 class="stage-head">Другие проекты</h2>
+  <div class="more">
+    <a class="rise" href="https://roniflowers.com/" target="_blank" rel="noopener"><span><img src="img/project-roniflowers.jpg" alt="Сайт цветочного бутика Roni" width="1200" height="1200" loading="lazy"></span><p>Интернет-магазин<br>для&nbsp;цветочного бутика</p></a>
+    <a class="rise" href="https://reels-agency.ru/" target="_blank" rel="noopener"><span><img src="img/project-reels.jpg" alt="Сайт агентства Chernov Agency на телефоне" width="1600" height="1251" loading="lazy"></span><p>Лендинг<br>для&nbsp;агентства рилс-продвижения</p></a>
+    <a class="rise" href="index.html#cases"><span><img src="img/project-monkeytours.jpg" alt="Сайт Monkey Tours на ноутбуке" width="1200" height="1200" loading="lazy"></span><p>Лендинг<br>для&nbsp;экскурсий по&nbsp;Шри-Ланке</p></a>
+  </div>
+</section>
+</main>
+
+<footer class="end">
+  <h2>Хотите сайт для&nbsp;своей студии?</h2>
+  <p>Расскажите о&nbsp;своём деле, а&nbsp;я&nbsp;превращу это в&nbsp;сайт.</p>
+  <div class="btns">
+    <a class="btn btn-lemon btn-split" href="index.html#contacts">Обсудить проект<span class="btn-arr"><svg viewBox="0 0 10 10" fill="none" stroke="#2D2D2D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 2 7 5l-3.2 3"/></svg></span></a>
+  </div>
+  <div class="end-bar"><span>©&nbsp;2026 Диана Федоренко, веб-дизайнер</span><a href="index.html#cases">←&nbsp;Все проекты</a><a href="#top">Наверх&nbsp;↑</a></div>
+</footer>
+
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* плавный скролл, как на главной */
+  var lenis = null;
+  if (!reduce && innerWidth > 768 && typeof Lenis !== 'undefined'){
+    lenis = new Lenis({ lerp: 0.07, smoothWheel: true });
+    (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(0);
+  }
+  document.querySelector('.end-bar a[href="#top"]').addEventListener('click', function(e){
+    e.preventDefault();
+    if (lenis) lenis.scrollTo(0, { duration: 1.2 }); else scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+  /* шапка появляется, блоки всплывают при прокрутке */
+  document.documentElement.classList.add('go');
+  var els = document.querySelectorAll('.rise');
+  if (reduce || !('IntersectionObserver' in window)) els.forEach(function(el){ el.classList.add('in'); });
+  else {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function(el){ io.observe(el); });
+  }
+
+  /* меню: белая «капля» под курсором, в покое стоит на «Кейсах» */
+  var links = document.getElementById('navLinks'), blob = document.getElementById('navBlob'), active = links.querySelector('.is-on');
+  function move(a){
+    blob.style.width = a.offsetWidth + 'px'; blob.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+    links.querySelectorAll('a').forEach(function(x){ x.classList.toggle('is-on', x === a); });
+  }
+  links.querySelectorAll('a').forEach(function(a){ a.addEventListener('mouseenter', function(){ move(a); }); });
+  links.addEventListener('mouseleave', function(){ move(active); });
+  addEventListener('resize', function(){ move(active); });
+  move(active);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ move(active); });
+
+  /* меню на телефоне */
+  var btn = document.getElementById('menuBtn'), menu = document.getElementById('mMenu'), label = document.getElementById('menuLabel');
+  function setOpen(on){ menu.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); label.textContent = on ? 'Закрыть' : 'Меню'; }
+  btn.addEventListener('click', function(e){ e.stopPropagation(); setOpen(!menu.classList.contains('open')); });
+  document.addEventListener('click', function(e){ if (!menu.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setOpen(false); });
+})();
+/* ---- кастомный курсор ---- */
+(function(){
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+  var dot = document.createElement('div'), ring = document.createElement('div');
+  dot.className = 'cur-dot'; ring.className = 'cur-ring';
+  document.body.append(ring, dot);
+  root.classList.add('has-cursor');
+
+  var x = -100, y = -100, rx = x, ry = y, raf = 0;
+  function place(el, px, py){ el.style.translate = px + 'px ' + py + 'px'; }
+  function tick(){
+    rx += (x - rx) * 0.18; ry += (y - ry) * 0.18;
+    place(ring, rx, ry);
+    raf = (Math.abs(x - rx) + Math.abs(y - ry) > 0.1) ? requestAnimationFrame(tick) : 0;
+  }
+  addEventListener('mousemove', function(e){
+    x = e.clientX; y = e.clientY;
+    if (!root.classList.contains('cur-on')){ rx = x; ry = y; root.classList.add('cur-on'); }
+    place(dot, x, y);
+    if (reduce){ place(ring, x, y); } else if (!raf){ raf = requestAnimationFrame(tick); }
+  }, {passive:true});
+
+  var HOT = 'a,button,[role="button"],label,summary,.flip,.faq-q,[onclick]';
+  document.addEventListener('mouseover', function(e){ root.classList.toggle('cur-hover', !!e.target.closest(HOT)); });
+  document.addEventListener('mouseleave', function(){ root.classList.remove('cur-on'); });
+  addEventListener('mousedown', function(){ root.classList.add('cur-down'); });
+  addEventListener('mouseup', function(){ root.classList.remove('cur-down'); });
+})();
+
+</script>
+</body>
+</html>
