@@ -56,9 +56,8 @@
     box.tabIndex = -1;
     box.setAttribute('aria-label', 'Настройки cookie');
     box.innerHTML =
-      '<p>Можно включить Яндекс\u00a0Метрику? Она\u00a0помогает понять, какие страницы полезны. ' +
-      'Вебвизор дополнительно записывает клики и\u00a0прокрутку. ' +
-      '<a href="cookie.html">Подробнее о\u00a0cookie</a></p>' +
+      '<p>Использую cookie, чтобы понимать, как работает сайт. Выберите, что разрешаете,\u00a0— ' +
+      'подробнее в\u00a0<a href="privacy.html">политике конфиденциальности</a>.</p>' +
       '<div class="ck-btns"><button type="button" data-v="all">Разрешить всё</button>' +
       '<button type="button" data-v="analytics">Без Вебвизора</button>' +
       '<button type="button" data-v="none">Отказаться</button></div>';
