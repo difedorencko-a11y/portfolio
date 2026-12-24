@@ -1,7 +1,7 @@
 /* Баннер о cookie и Яндекс Метрика.
-   Метрика загружается только после согласия, Вебвизор — только при «Разрешить всё».
+   Метрика загружается только после согласия, Вебвизор — только если разрешён и он.
    Выбор хранится в localStorage: all | analytics | none.
-   Любой элемент с атрибутом data-cookie-settings снова открывает баннер. */
+   Любой элемент с атрибутом data-cookie-settings открывает настройки. */
 (function(){
   var METRIKA_ID = 115518597; // номер счётчика Яндекс Метрики
   var KEY = 'cookie-consent';
@@ -49,22 +49,47 @@
     if (value !== 'none') loadMetrika();
   }
 
+  function showButtons(){
+    box.innerHTML =
+      '<p>Использую cookie, чтобы понимать, как работает сайт. Выберите, что разрешаете,\u00a0— ' +
+      'подробнее в\u00a0<a href="privacy.html">политике конфиденциальности</a>.</p>' +
+      '<div class="ck-btns"><button type="button" class="is-main" data-v="all">Принять все</button>' +
+      '<button type="button" data-v="setup">Настроить</button>' +
+      '<button type="button" data-v="none">Отказаться</button></div>';
+  }
+
+  function showSettings(){
+    box.innerHTML =
+      '<label class="ck-opt"><input type="checkbox" role="switch" data-o="analytics"><span><b>Аналитика</b>' +
+      'Яндекс\u00a0Метрика считает посещения и\u00a0показывает, какие страницы полезны.</span></label>' +
+      '<label class="ck-opt"><input type="checkbox" role="switch" data-o="webvisor"><span><b>Вебвизор</b>' +
+      'Записывает клики и\u00a0прокрутку. Работает только вместе с\u00a0аналитикой.</span></label>' +
+      '<div class="ck-btns"><button type="button" class="is-main" data-v="save">Сохранить выбор</button></div>';
+    var a = box.querySelector('[data-o=analytics]'), w = box.querySelector('[data-o=webvisor]');
+    a.checked = choice === 'all' || choice === 'analytics';
+    w.checked = choice === 'all';
+    a.addEventListener('change', function(){ if (!a.checked) w.checked = false; });
+    w.addEventListener('change', function(){ if (w.checked) a.checked = true; });
+    a.focus({ preventScroll: true });
+  }
+
   function open(){
     if (box) return;
     box = document.createElement('section');
     box.className = 'ck';
-    box.tabIndex = -1;
     box.setAttribute('aria-label', 'Настройки cookie');
-    box.innerHTML =
-      '<p>Использую cookie, чтобы понимать, как работает сайт. Выберите, что разрешаете,\u00a0— ' +
-      'подробнее в\u00a0<a href="privacy.html">политике конфиденциальности</a>.</p>' +
-      '<div class="ck-btns"><button type="button" data-v="all">Разрешить всё</button>' +
-      '<button type="button" data-v="analytics">Без Вебвизора</button>' +
-      '<button type="button" data-v="none">Отказаться</button></div>';
     box.addEventListener('click', function(e){
       var b = e.target.closest('button');
-      if (b) choose(b.getAttribute('data-v'));
+      if (!b) return;
+      var v = b.getAttribute('data-v');
+      if (v === 'setup') { showSettings(); return; }
+      if (v === 'save') {
+        v = box.querySelector('[data-o=webvisor]').checked ? 'all'
+          : box.querySelector('[data-o=analytics]').checked ? 'analytics' : 'none';
+      }
+      choose(v);
     });
+    showButtons();
     document.body.appendChild(box);
   }
 
@@ -72,7 +97,7 @@
     if (!e.target.closest('[data-cookie-settings]')) return;
     e.preventDefault();
     open();
-    box.focus();
+    showSettings();
   });
 
   if (!choice) open();
