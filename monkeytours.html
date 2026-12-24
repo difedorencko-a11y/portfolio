@@ -186,6 +186,7 @@ body{background:var(--cream);overflow-x:clip}
 .tasks{max-width:none;margin-top:calc(32*var(--u));text-align:left}
 .tasks h3{text-align:center;margin-bottom:calc(20*var(--u))}
 @media (min-width:900px){
+  br.mob{display:none}
   .tasks ul{display:grid;grid-template:auto auto/1fr 1fr;grid-auto-flow:column;gap:calc(12*var(--u)) calc(40*var(--u))}
   .tasks li + li{margin-top:0}
 }
@@ -476,7 +477,7 @@ a:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
     <h2>О&nbsp;проекте</h2>
     <p>Ко&nbsp;мне обратился местный гид со&nbsp;Шри-Ланки, основатель проекта Monkey&nbsp;Tours, <br class="desk">за&nbsp;созданием сайта с&nbsp;целью повышения узнаваемости и&nbsp;привлечения новых туристов.</p>
     <div class="txt tasks">
-      <h3>Основные задачи, которые передо мной стояли:</h3>
+      <h3>Основные задачи, которые <br class="mob">передо&nbsp;мной стояли:</h3>
       <ul>
         <li>Сделать сайт удобным, функциональным и&nbsp;интуитивно понятным для&nbsp;пользователей</li>
         <li>Выявить преимущества экскурсий с&nbsp;местным гидом и&nbsp;отразить их&nbsp;на&nbsp;сайте с&nbsp;помощью грамотных текстов</li>
