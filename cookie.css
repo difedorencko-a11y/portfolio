@@ -1,6 +1,6 @@
 /* Баннер о cookie: подключено на всех страницах */
 .ck{
-  position:fixed;left:24px;bottom:24px;z-index:90;width:min(300px,calc(100vw - 32px));padding:18px;border-radius:20px;
+  position:fixed;right:24px;bottom:24px;z-index:90;width:min(300px,calc(100vw - 32px));padding:18px;border-radius:20px;
   background:#fff;color:#414040;box-shadow:0 16px 48px rgba(60,100,140,.24);
   font-family:"Onest",system-ui,-apple-system,sans-serif;font-weight:500;font-size:14px;line-height:1.45;
   animation:ckIn .5s cubic-bezier(.33,1,.68,1) both;
@@ -16,6 +16,6 @@
 .ck button:hover{background:#FFE3A0}
 .ck a:focus-visible,.ck button:focus-visible{outline:2px solid #4A7391;outline-offset:3px}
 @keyframes ckIn{from{opacity:0;transform:translateY(16px)}}
-@media (max-width:599px){.ck{left:16px;bottom:16px;width:calc(100vw - 32px);padding:16px}}
+@media (max-width:599px){.ck{right:16px;bottom:16px;width:calc(100vw - 32px);padding:16px}}
 @media (prefers-reduced-motion:reduce){.ck{animation:none}}
 @media print{.ck{display:none}}
