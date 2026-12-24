@@ -655,7 +655,11 @@ img{display:block;max-width:100%}
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:calc(140*var(--u)) calc(25*var(--u)) calc(110*var(--u));
 }
-.foot-sky{position:absolute;inset:0;z-index:2;pointer-events:none}
+/* призыв над именем; карточки плывут ниже него, чтобы не закрывать текст */
+.foot-cta{position:relative;z-index:6;text-align:center;margin-bottom:calc(120*var(--u))}
+.foot-cta h2{font-size:calc(40*var(--u));line-height:1.12;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.foot-cta .btn{width:calc(250*var(--u));height:calc(40*var(--u));margin:calc(28*var(--u)) auto 0;padding-right:calc(4*var(--u))}
+.foot-sky{position:absolute;inset:calc(350*var(--u)) 0 calc(75*var(--u));z-index:2;pointer-events:none}
 .fc{
   position:absolute;left:0;top:var(--t);width:calc(var(--w)*var(--u));
   transform:translate3d(var(--x),0,0);
@@ -710,6 +714,11 @@ img{display:block;max-width:100%}
   .fc{width:calc(var(--w)*.72px)}
   @keyframes fcL{from{transform:translate3d(104vw,0,0)}to{transform:translate3d(calc(-1 * var(--w) * .72px - 4vw),0,0)}}
   @keyframes fcR{from{transform:translate3d(calc(-1 * var(--w) * .72px - 4vw),0,0)}to{transform:translate3d(104vw,0,0)}}
+  .foot-cta{margin-bottom:84px}
+  .foot-cta h2{font-size:clamp(25px,7vw,40px)}
+  .foot-cta h2 br{display:none}
+  .foot-cta .btn{width:250px;height:44px;margin-top:24px}
+  .foot-sky{top:330px;bottom:130px}
   .fc.is-desk{display:none}
   .foot-name{font-size:clamp(56px,19vw,120px);white-space:normal;text-align:center;margin-bottom:28px;filter:blur(5px)}
   .foot-links{gap:8px;max-width:420px}
@@ -767,7 +776,7 @@ img{display:block;max-width:100%}
       </div>
     </nav>
 
-    <a class="btn btn-lemon btn-split cta-top drop" href="#contact">
+    <a class="btn btn-lemon btn-split cta-top drop" href="#contacts">
       Обсудить проект
       <span class="btn-arr"><svg viewBox="0 0 10 10" fill="none" stroke="#2D2D2D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 2 7 5l-3.2 3"/></svg></span>
     </a>
@@ -788,7 +797,7 @@ img{display:block;max-width:100%}
         <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 3.6 2.9 10.8c-1 .4-1 1.5 0 1.8l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.8 3.5c.6.4 1.4.1 1.6-.6l3.2-15.2c.2-1.2-.8-2.1-1.7-1.8zM9.8 14.2l8.4-7.4-6.6 8.4-.4 3z"/></svg></a>
         <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
       </div>
-        <a class="btn btn-lemon btn-split m-cta" href="#contact">Обсудить проект<span class="btn-arr"><svg viewBox="0 0 10 10" fill="none" stroke="#2D2D2D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 2 7 5l-3.2 3"/></svg></span></a>
+        <a class="btn btn-lemon btn-split m-cta" href="#contacts">Обсудить проект<span class="btn-arr"><svg viewBox="0 0 10 10" fill="none" stroke="#2D2D2D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 2 7 5l-3.2 3"/></svg></span></a>
       </div>
     </div>
 </div>
@@ -812,7 +821,7 @@ img{display:block;max-width:100%}
     <h1 class="h1 reveal" data-delay=".35">Создаю сайты,<br> которые объясняют клиенту,<br> почему стоит выбрать вас</h1>
     <p class="sub reveal-blur" data-delay=".6">Расскажите о&nbsp;своём деле, а&nbsp;я&nbsp;превращу это в&nbsp;сайт <br>с&nbsp;понятной структурой, текстами и&nbsp;современным дизайном.</p>
 
-    <a class="btn btn-lemon btn-split cta-main pop" href="#contact">
+    <a class="btn btn-lemon btn-split cta-main pop" href="#contacts">
       Обсудить проект
       <span class="btn-arr"><svg viewBox="0 0 10 10" fill="none" stroke="#2D2D2D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 2 7 5l-3.2 3"/></svg></span>
     </a>
@@ -943,7 +952,7 @@ img{display:block;max-width:100%}
           <li>Домен</li>
           <li>Другие тех.&nbsp;настройки</li>
         </ul>
-        <a class="btn btn-lemon btn-split" href="#contact">Обсудить проект<span class="btn-arr"><svg viewBox="0 0 10 10" fill="none" stroke="#2D2D2D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 2 7 5l-3.2 3"/></svg></span></a>
+        <a class="btn btn-lemon btn-split" href="#contacts">Обсудить проект<span class="btn-arr"><svg viewBox="0 0 10 10" fill="none" stroke="#2D2D2D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 2 7 5l-3.2 3"/></svg></span></a>
       </div></div>
     </article>
     <article class="svc flip rise" style="animation-delay:0.1s">
@@ -967,7 +976,7 @@ img{display:block;max-width:100%}
           <li>Домен</li>
           <li>Другие тех.&nbsp;настройки</li>
         </ul>
-        <a class="btn btn-lemon btn-split" href="#contact">Обсудить проект<span class="btn-arr"><svg viewBox="0 0 10 10" fill="none" stroke="#2D2D2D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 2 7 5l-3.2 3"/></svg></span></a>
+        <a class="btn btn-lemon btn-split" href="#contacts">Обсудить проект<span class="btn-arr"><svg viewBox="0 0 10 10" fill="none" stroke="#2D2D2D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 2 7 5l-3.2 3"/></svg></span></a>
       </div></div>
     </article>
     <article class="svc flip rise" style="animation-delay:0.2s">
@@ -995,14 +1004,14 @@ img{display:block;max-width:100%}
           <li>Оплата и&nbsp;доставка</li>
           <li>Другие тех.&nbsp;настройки</li>
         </ul>
-        <a class="btn btn-lemon btn-split" href="#contact">Обсудить проект<span class="btn-arr"><svg viewBox="0 0 10 10" fill="none" stroke="#2D2D2D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 2 7 5l-3.2 3"/></svg></span></a>
+        <a class="btn btn-lemon btn-split" href="#contacts">Обсудить проект<span class="btn-arr"><svg viewBox="0 0 10 10" fill="none" stroke="#2D2D2D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 2 7 5l-3.2 3"/></svg></span></a>
       </div></div>
     </article>
     <article class="svc-wide svc-extra svc-extra-plain rise" style="animation-delay:0s">
       <h3 class="svc-name">Дизайн макета сайта<small>без вёрстки</small></h3>
       <div class="svc-extra-foot">
         <p class="svc-ask">Стоимость по&nbsp;запросу<small>Напишите мне и&nbsp;расскажите о&nbsp;задаче</small></p>
-        <a class="btn btn-lemon btn-split" href="#contact">Узнать стоимость<span class="btn-arr"><svg viewBox="0 0 10 10" fill="none" stroke="#2D2D2D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 2 7 5l-3.2 3"/></svg></span></a>
+        <a class="btn btn-lemon btn-split" href="#contacts">Узнать стоимость<span class="btn-arr"><svg viewBox="0 0 10 10" fill="none" stroke="#2D2D2D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 2 7 5l-3.2 3"/></svg></span></a>
       </div>
     </article>
     <article class="svc-wide svc-extra svc-extra-sky rise" style="animation-delay:0.1s">
@@ -1015,7 +1024,7 @@ img{display:block;max-width:100%}
       </ul>
       <div class="svc-extra-foot">
         <p class="svc-ask">Стоимость по&nbsp;запросу<small>Расскажите о&nbsp;задаче, и&nbsp;я&nbsp;предложу решение</small></p>
-        <a class="btn btn-lemon btn-split" href="#contact">Обсудить задачу<span class="btn-arr"><svg viewBox="0 0 10 10" fill="none" stroke="#2D2D2D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 2 7 5l-3.2 3"/></svg></span></a>
+        <a class="btn btn-lemon btn-split" href="#contacts">Обсудить задачу<span class="btn-arr"><svg viewBox="0 0 10 10" fill="none" stroke="#2D2D2D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 2 7 5l-3.2 3"/></svg></span></a>
       </div>
     </article>
   </div>
@@ -1112,6 +1121,11 @@ img{display:block;max-width:100%}
     <a class="fc is-desk" href="#cases" tabindex="-1" data-s="0.4" style="--t:62%;--w:120;--x:78vw;--dur:74s;--del:-67s;--dir:fcL"><span class="fc-in"><span class="fc-pic"><img src="img/project-monkeytours.jpg" alt="" loading="lazy" decoding="async"></span></span></a>
     <a class="fc is-far" href="#cases" tabindex="-1" data-s="-0.2" style="--t:70%;--w:100;--x:28vw;--dur:96s;--del:-24s;--dir:fcR"><span class="fc-in"><span class="fc-pic"><img src="img/project-roniflowers.jpg" alt="" loading="lazy" decoding="async"></span></span></a>
     <a class="fc is-desk" href="#cases" tabindex="-1" data-s="0.3" style="--t:79%;--w:116;--x:90vw;--dur:68s;--del:-51s;--dir:fcL"><span class="fc-in"><span class="fc-pic"><img src="img/project-reels.jpg" alt="" loading="lazy" decoding="async"></span></span></a>
+  </div>
+  <div class="foot-cta">
+    <h2>Напишите мне, назначим бесплатную консультацию <br>и&nbsp;начнём работу над&nbsp;проектом.</h2>
+    <!-- ссылка кнопки: сюда вставить адрес Telegram -->
+    <a class="btn btn-lemon btn-split" href="#contacts">Бесплатная консультация<span class="btn-arr"><svg viewBox="0 0 10 10" fill="none" stroke="#2D2D2D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 2 7 5l-3.2 3"/></svg></span></a>
   </div>
   <p class="foot-name" aria-hidden="true">Диана Федоренко</p>
   <nav class="foot-links" aria-label="Соцсети и контакты">
