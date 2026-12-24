@@ -128,15 +128,16 @@ body{background:var(--cream);overflow-x:clip}
 .c-hero p{margin-top:calc(10*var(--u));font-size:calc(17*var(--u));line-height:1.4;color:var(--muted)}
 
 /* запрос клиента */
-.lead{max-width:calc(700*var(--u));margin:0 auto;text-align:center;font-size:calc(20*var(--u));line-height:1.45;color:var(--text)}
-.lead h2{font-size:calc(32*var(--u));line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.02em;margin-bottom:calc(22*var(--u))}
-.lead p + p{margin-top:calc(14*var(--u))}
+/* шрифты как на главной: заголовок 28/600, подзаголовок 18/600, текст 16/400 */
+.lead{max-width:calc(580*var(--u));margin:0 auto;text-align:center;font-size:calc(16*var(--u));line-height:1.4;font-weight:400;color:var(--muted)}
+.lead h2{font-size:calc(28*var(--u));line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.015em;margin-bottom:calc(16*var(--u))}
+.lead p + p{margin-top:calc(10*var(--u))}
 .brief{padding:calc(150*var(--u)) calc(25*var(--u))}
 
 /* этап: заголовок с линией и строки «картинка + текст» */
 .stage{padding-bottom:calc(150*var(--u))}
 .stage-head{margin:0 calc(25*var(--u)) calc(14*var(--u));padding-bottom:calc(16*var(--u));border-bottom:1px solid rgba(160,77,57,.4);
-  font-size:calc(32*var(--u));line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+  font-size:calc(28*var(--u));line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.015em}
 .stage-head span{color:var(--terra)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:calc(40*var(--u));padding:0 calc(25*var(--u))}
 .row + .row{margin-top:calc(10*var(--u))}
@@ -147,13 +148,13 @@ body{background:var(--cream);overflow-x:clip}
 .pic.photo img{height:100%}
 .pic.tall{aspect-ratio:1/1.12}
 .pic.tall .shot{width:64%}
-.txt{padding:calc(8*var(--u)) 0;max-width:calc(560*var(--u));font-size:calc(20*var(--u));line-height:1.42;font-weight:400}
-.txt h3{font-size:calc(24*var(--u));line-height:1.2;font-weight:600;color:var(--ink);letter-spacing:-.015em;margin-bottom:calc(18*var(--u))}
-.txt p + p,.txt p + ul{margin-top:calc(14*var(--u))}
+.txt{padding:calc(8*var(--u)) 0;max-width:calc(480*var(--u));font-size:calc(16*var(--u));line-height:1.4;font-weight:400;color:var(--muted)}
+.txt h3{font-size:calc(18*var(--u));line-height:1.2;font-weight:600;color:var(--ink);letter-spacing:-.01em;margin-bottom:calc(12*var(--u))}
+.txt p + p,.txt p + ul{margin-top:calc(10*var(--u))}
 .txt ul{list-style:none}
-.txt li{position:relative;padding-left:calc(22*var(--u))}
-.txt li + li{margin-top:calc(12*var(--u))}
-.txt li::before{content:"";position:absolute;left:0;top:calc(11*var(--u));width:calc(7*var(--u));height:calc(7*var(--u));border-radius:50%;background:var(--terra)}
+.txt li{position:relative;padding-left:calc(18*var(--u))}
+.txt li + li{margin-top:calc(8*var(--u))}
+.txt li::before{content:"";position:absolute;left:0;top:calc(8*var(--u));width:calc(6*var(--u));height:calc(6*var(--u));border-radius:50%;background:var(--terra)}
 .col{display:flex;flex-direction:column;justify-content:space-between;gap:calc(40*var(--u))}
 .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(8*var(--u))}
 .strip img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:calc(16*var(--u))}
@@ -161,7 +162,7 @@ body{background:var(--cream);overflow-x:clip}
 /* структура: четыре страницы сайта рядом */
 .map{margin:calc(56*var(--u)) auto 0;width:calc(1130*var(--u));max-width:100%;padding:calc(44*var(--u));border-radius:calc(32*var(--u));background:var(--sand);
   display:grid;grid-template-columns:repeat(4,1fr);gap:calc(18*var(--u));align-items:start}
-.map figcaption{margin-bottom:calc(12*var(--u));font-size:calc(17*var(--u));line-height:1.2;color:var(--ink)}
+.map figcaption{margin-bottom:calc(12*var(--u));font-size:calc(16*var(--u));line-height:1.2;font-weight:400;color:var(--ink)}
 .map img{width:100%;height:auto;border-radius:calc(8*var(--u))}
 
 /* дизайн: фото закреплено, справа едут карточки */
@@ -171,14 +172,14 @@ body{background:var(--cream);overflow-x:clip}
 .cards .lead{padding:calc(8*var(--u)) 0}
 .card{width:calc(440*var(--u));max-width:100%;text-align:center}
 .card .pic{aspect-ratio:1/1.08;border-radius:calc(24*var(--u))}
-.card figcaption{margin:calc(20*var(--u)) auto 0;max-width:calc(380*var(--u));font-size:calc(19*var(--u));line-height:1.35;font-weight:400}
+.card figcaption{margin:calc(16*var(--u)) auto 0;max-width:calc(340*var(--u));font-size:calc(16*var(--u));line-height:1.4;font-weight:400;color:var(--muted)}
 
 /* результат: фото на всю ширину, текст поверх */
 .final{position:relative;margin:0 calc(25*var(--u));border-radius:calc(32*var(--u));overflow:hidden;min-height:calc(690*var(--u));display:flex;align-items:flex-start;background:#3A2417}
 .final img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
 .final::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(35,18,10,.86) 0%,rgba(35,18,10,.6) 38%,rgba(35,18,10,0) 68%)}
-.final div{position:relative;z-index:1;max-width:calc(500*var(--u));padding:calc(48*var(--u));color:#fff;font-size:calc(20*var(--u));line-height:1.42;font-weight:400}
-.final p + p{margin-top:calc(16*var(--u))}
+.final div{position:relative;z-index:1;max-width:calc(460*var(--u));padding:calc(40*var(--u));color:#fff;font-size:calc(16*var(--u));line-height:1.4;font-weight:400}
+.final p + p{margin-top:calc(10*var(--u))}
 
 /* другие проекты */
 .more{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(10*var(--u));padding:0 calc(25*var(--u))}
@@ -236,15 +237,16 @@ a:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
   .c-hero-side .shot{height:auto;width:min(72vw,320px)}
   .c-hero h1{font-size:clamp(32px,9vw,44px)}
   .brief{padding:80px 16px}
-  .lead{font-size:18px}
+  .lead{font-size:16px}
+  .lead h2{font-size:24px}
   .stage{padding-bottom:88px}
-  .stage-head{margin:0 16px 16px;font-size:26px}
+  .stage-head{margin:0 16px 16px;font-size:24px}
   .row{grid-template-columns:1fr;gap:22px;padding:0 16px}
   .row + .row{margin-top:44px}
   .pic,.design .photo,.final,.map,.more a > span{border-radius:24px}
-  .txt{font-size:17px;padding:0;max-width:none}
-  .txt h3{font-size:21px;margin-bottom:14px}
-  .txt li::before{top:9px}
+  .txt{font-size:16px;padding:0;max-width:none}
+  .txt h3{font-size:18px;margin-bottom:12px}
+  .txt li::before{top:8px}
   .strip img{border-radius:12px}
   .map{grid-template-columns:1fr 1fr;padding:20px;gap:20px 12px;margin-top:36px}
   .map figcaption{font-size:15px}
@@ -252,10 +254,10 @@ a:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
   .design .photo{position:relative;top:0;height:auto;aspect-ratio:1/1.1}
   .cards{gap:52px}
   .card{width:min(100%,440px)}
-  .card figcaption{font-size:17px}
+  .card figcaption{font-size:16px}
   .final{margin:0 16px;min-height:560px}
   .final::after{background:linear-gradient(180deg,rgba(35,18,10,.86) 0%,rgba(35,18,10,.6) 60%,rgba(35,18,10,.1) 100%)}
-  .final div{padding:28px 24px;font-size:17px}
+  .final div{padding:28px 24px;font-size:16px}
   .more{padding:0 16px;gap:32px 10px}
   .end{padding:88px 16px 18px}
   .end h2{font-size:clamp(30px,8.4vw,44px)}
@@ -351,8 +353,8 @@ a:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
 <section class="brief">
   <div class="lead rise">
     <h2>Запрос клиента</h2>
-    <p>Создать сайт для&nbsp;массажной студии, который передаёт её&nbsp;атмосферу: тёплый свет, тишину и&nbsp;заботу о&nbsp;теле.</p>
-    <p>В&nbsp;студии есть массаж, косметология, СПА-процедуры, абонементы, сертификаты и&nbsp;профессиональная косметика. Всё это нужно было собрать так, чтобы гость не&nbsp;запутался.</p>
+    <p>Создать удобный и&nbsp;понятный сайт, который поможет гостям легко сориентироваться в&nbsp;услугах студии и&nbsp;с&nbsp;первых секунд почувствовать атмосферу пространства&nbsp;— расслабление, тишину и&nbsp;заботу о&nbsp;теле.</p>
+    <p>В&nbsp;студии есть такие услуги, как массаж, косметология, SPA-процедуры, абонементы, подарочные сертификаты и&nbsp;профессиональная косметика. Важно было выстроить информацию так, чтобы посетитель быстро находил необходимую ему информацию.</p>
   </div>
 </section>
 
@@ -363,7 +365,7 @@ a:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
     <div class="txt rise">
       <h3>Я&nbsp;начала с&nbsp;анализа</h3>
       <ul>
-        <li>Изучила сайты массажных и&nbsp;СПА-студий</li>
+        <li>Изучила сайты массажных и&nbsp;SPA-студий</li>
         <li>Посмотрела, как на&nbsp;них показывают услуги, цены и&nbsp;специалистов</li>
         <li>Разобрала, что волнует человека перед первой записью</li>
       </ul>
