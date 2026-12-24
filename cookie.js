@@ -27,7 +27,7 @@
     var host = location.hostname.replace(/^www\./, '');
     document.cookie.split(';').forEach(function(c){
       var name = c.split('=')[0].trim();
-      if (name.indexOf('_ym') !== 0) return;
+      if (name.indexOf('_ym') !== 0 && name !== 'mdd') return;
       ['', ';domain=' + host, ';domain=.' + host].forEach(function(d){
         document.cookie = name + '=;path=/;max-age=0' + d;
       });
