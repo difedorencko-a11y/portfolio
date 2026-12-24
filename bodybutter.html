@@ -159,9 +159,9 @@ body{background:var(--cream);overflow-x:clip}
 .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(8*var(--u))}
 .strip img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:calc(16*var(--u))}
 
-/* структура: четыре страницы сайта рядом */
-.map{margin:calc(56*var(--u)) auto 0;width:calc(1130*var(--u));max-width:100%;padding:calc(44*var(--u));border-radius:calc(32*var(--u));background:var(--sand);
-  display:grid;grid-template-columns:repeat(4,1fr);gap:calc(18*var(--u));align-items:start}
+/* структура: пять макетов в ряд, длинная главная разделена на две половины */
+.map{margin:calc(56*var(--u)) auto 0;width:100%;padding:calc(44*var(--u));border-radius:calc(32*var(--u));background:var(--sand);
+  display:grid;grid-template-columns:repeat(5,1fr);gap:calc(18*var(--u));align-items:start}
 .map figcaption{margin-bottom:calc(12*var(--u));font-size:calc(16*var(--u));line-height:1.2;font-weight:400;color:var(--ink)}
 .map img{width:100%;height:auto;border-radius:calc(8*var(--u))}
 
@@ -250,7 +250,7 @@ a:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
   .strip img{border-radius:12px}
   .map{grid-template-columns:1fr 1fr;padding:20px;gap:20px 12px;margin-top:36px}
   .map figcaption{font-size:15px}
-  .map figure:first-child{grid-row:1/span 3}   /* длинная главная слева, остальные страницы столбиком справа */
+  .map figure:nth-child(4){grid-row:2/span 2;grid-column:2}   /* «Косметика» справа, «Услуги» и «Акции» столбиком слева */
   .design .photo{position:relative;top:0;height:auto;aspect-ratio:1/1.1}
   .cards{gap:52px}
   .card{width:min(100%,440px)}
@@ -420,7 +420,8 @@ a:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
       <p>Пользователь видит: всё понятно, просто, удобно&nbsp;— как будто пообщался с&nbsp;консультантом</p>
     </div>
     <div class="map rise">
-      <figure><figcaption>Главная</figcaption><img src="img/bodybutter/page-home.jpg" alt="Макет главной страницы целиком" width="640" height="4438" loading="lazy"></figure>
+      <figure><figcaption>Главная</figcaption><img src="img/bodybutter/page-home-1.jpg" alt="Главная страница, первая половина" width="640" height="2345" loading="lazy"></figure>
+      <figure><figcaption>Главная</figcaption><img src="img/bodybutter/page-home-2.jpg" alt="Главная страница, вторая половина" width="640" height="2093" loading="lazy"></figure>
       <figure><figcaption>Услуги</figcaption><img src="img/bodybutter/page-services.jpg" alt="Макет страницы услуг" width="640" height="1391" loading="lazy"></figure>
       <figure><figcaption>Косметика</figcaption><img src="img/bodybutter/page-cosmetics.jpg" alt="Макет страницы косметики" width="640" height="1668" loading="lazy"></figure>
       <figure><figcaption>Акции</figcaption><img src="img/bodybutter/page-promo.jpg" alt="Макет страницы акций" width="640" height="981" loading="lazy"></figure>
