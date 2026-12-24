@@ -181,6 +181,9 @@ body{background:var(--cream);overflow-x:clip}
 .final div{position:relative;z-index:1;max-width:calc(460*var(--u));padding:calc(40*var(--u));color:#fff;font-size:calc(16*var(--u));line-height:1.4;font-weight:400}
 .final p + p{margin-top:calc(10*var(--u))}
 
+/* задачи проекта: список под вводным текстом, выровнен влево */
+.tasks{max-width:none;margin-top:calc(32*var(--u));text-align:left}
+
 /* карточка экскурсии: макет на всю ширину */
 .tour{margin:calc(50*var(--u)) calc(25*var(--u)) 0;padding:calc(64*var(--u)) calc(110*var(--u));border-radius:calc(32*var(--u));background:var(--terra)}
 .tour .shot img{height:auto}
@@ -465,7 +468,16 @@ a:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
 <section class="brief">
   <div class="lead rise">
     <h2>О&nbsp;проекте</h2>
-    <p>Monkey Tours&nbsp;— экскурсии по&nbsp;Шри-Ланке от&nbsp;местного гида. Для&nbsp;него я&nbsp;сделала лендинг с&nbsp;каталогом, а&nbsp;для&nbsp;экскурсий&nbsp;— отдельные страницы.</p>
+    <p>Ко&nbsp;мне обратился местный гид со&nbsp;Шри-Ланки, основатель проекта Monkey&nbsp;Tours, за&nbsp;созданием сайта с&nbsp;целью повышения узнаваемости и&nbsp;привлечения новых туристов.</p>
+    <div class="txt tasks">
+      <h3>Основные задачи, которые передо мной стояли:</h3>
+      <ul>
+        <li>Сделать сайт удобным, функциональным и&nbsp;интуитивно понятным для&nbsp;пользователей</li>
+        <li>Выявить преимущества экскурсий с&nbsp;местным гидом и&nbsp;отразить их&nbsp;на&nbsp;сайте с&nbsp;помощью грамотных текстов</li>
+        <li>Разработать современный, яркий и&nbsp;лаконичный дизайн, передающий атмосферу Шри-Ланки и&nbsp;характер бренда</li>
+        <li>Создать лендинг с&nbsp;каталогом и&nbsp;отдельные страницы экскурсий, ёмко и&nbsp;понятно рассказывающие о&nbsp;каждом маршруте</li>
+      </ul>
+    </div>
   </div>
 </section>
 
