@@ -297,6 +297,7 @@ body{overflow-x:clip;background:linear-gradient(#A9CBE8,var(--sky-bot) 520px) no
 .post-body figcaption{margin-top:10px;font-size:15px;color:var(--muted)}
 .list .intro{margin-top:16px;max-width:560px}
 .post-card{display:block;margin-top:36px;background:#fff;border-radius:28px;padding:32px;transition:transform .45s var(--ease-spring),box-shadow .3s}
+.post-card + .post-card{margin-top:16px}
 .post-card:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(60,100,140,.16)}
 .post-card h2{font-size:clamp(22px,3vw,28px);line-height:1.2;font-weight:600;color:var(--ink);letter-spacing:-.015em}
 .post-card p{margin-top:12px}
@@ -307,3 +308,4 @@ body{overflow-x:clip;background:linear-gradient(#A9CBE8,var(--sky-bot) 520px) no
   .short,.toc,.post-card{padding:22px 20px;border-radius:20px}
   .table th,.table td{padding:12px 14px;font-size:15px}
 }
+@media (max-width:599px){.table th,.table td{padding:11px 7px;font-size:14px}.table th:first-child,.table td:first-child{padding-left:14px}}
