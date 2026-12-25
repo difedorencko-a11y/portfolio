@@ -52,7 +52,7 @@
   function showButtons(){
     box.innerHTML =
       '<p>Использую cookie, чтобы понимать, как работает сайт. Выберите, что разрешаете,\u00a0— ' +
-      'подробнее в\u00a0<a href="privacy.html">политике конфиденциальности</a>.</p>' +
+      'подробнее в\u00a0<a href="/privacy.html">политике конфиденциальности</a>.</p>' +
       '<div class="ck-btns"><button type="button" class="is-main" data-v="all">Принять все</button>' +
       '<button type="button" data-v="setup">Настроить</button>' +
       '<button type="button" data-v="none">Отказаться</button></div>';
